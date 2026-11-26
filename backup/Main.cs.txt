@@ -1,0 +1,32 @@
+using Godot;
+
+public partial class Main : Node2D
+{
+    public int Pontos = 0;
+    private Label pontosLabel;
+
+    public override void _Ready()
+    {
+        pontosLabel = GetNode<Label>("PontosLabel");
+
+        // Cria o fundo por código e coloca-o atrás dos restantes nós da cena.
+        var fundo = new Fundo
+        {
+            Name = "Fundo",
+            ZIndex = -1
+        };
+        AddChild(fundo);
+        MoveChild(fundo, 0);
+    }
+
+    public void AdicionarPontos(int pontos)
+    {
+        Pontos += pontos;
+        AtualizarPontuacao();
+    }
+
+    private void AtualizarPontuacao()
+    {
+        pontosLabel.Text = "Pontos: " + Pontos.ToString();
+    }
+}

@@ -1,0 +1,113 @@
+using System;
+using Godot;
+
+public partial class Fundo : Node2D
+{
+    private sealed class Camada
+    {
+        public Sprite2D Primeiro { get; }
+        public Sprite2D Segundo { get; }
+        public float Velocidade { get; }
+        public float Deslocamento { get; set; }
+
+        public Camada(Sprite2D primeiro, Sprite2D segundo, float velocidade)
+        {
+            Primeiro = primeiro;
+            Segundo = segundo;
+            Velocidade = velocidade;
+        }
+    }
+
+    private readonly Camada[] _camadas;
+    private Vector2 _tamanhoEcra;
+
+    public Fundo()
+    {
+        _camadas = new[]
+        {
+            // A ordem vai do céu ao primeiro plano; a velocidade aumenta em cada camada.
+            CriarCamada("res://assets/fundo/ceu.png", 5.0f),
+            CriarCamada("res://assets/fundo/montes.png", 12.0f),
+            CriarCamada("res://assets/fundo/arvores_fundo.png", 24.0f),
+            CriarCamada("res://assets/fundo/arvores_frente.png", 40.0f)
+        };
+    }
+
+    public override void _Ready()
+    {
+        foreach (var camada in _camadas)
+        {
+            AddChild(camada.Primeiro);
+            AddChild(camada.Segundo);
+        }
+
+        // Ajusta cada imagem ao tamanho visível, incluindo quando a janela muda de tamanho.
+        AjustarCamadas(GetViewportRect().Size);
+    }
+
+    public override void _Process(double delta)
+    {
+        var tamanhoAtual = GetViewportRect().Size;
+        if (tamanhoAtual != _tamanhoEcra)
+            AjustarCamadas(tamanhoAtual);
+
+        foreach (var camada in _camadas)
+        {
+            // O deslocamento circular mantém as duas cópias lado a lado, sem deixar espaços.
+            camada.Deslocamento = Mathf.PosMod(
+                camada.Deslocamento + camada.Velocidade * (float)delta,
+                _tamanhoEcra.X);
+
+            camada.Primeiro.Position = new Vector2(
+                _tamanhoEcra.X / 2.0f - camada.Deslocamento,
+                _tamanhoEcra.Y / 2.0f);
+            camada.Segundo.Position = new Vector2(
+                camada.Primeiro.Position.X + _tamanhoEcra.X,
+                _tamanhoEcra.Y / 2.0f);
+        }
+    }
+
+    private Camada CriarCamada(string caminho, float velocidade)
+    {
+        if (!ResourceLoader.Exists(caminho))
+            throw new InvalidOperationException($"Não foi encontrada a imagem de fundo: {caminho}");
+
+        var textura = GD.Load<Texture2D>(caminho);
+        if (textura == null)
+            throw new InvalidOperationException($"Não foi possível carregar a imagem de fundo: {caminho}");
+
+        var primeiro = CriarSprite(textura);
+        var segundo = CriarSprite(textura);
+        // A segunda cópia acompanha a primeira para cobrir o ecrã durante o movimento.
+        return new Camada(primeiro, segundo, velocidade);
+    }
+
+    private static Sprite2D CriarSprite(Texture2D textura)
+    {
+        return new Sprite2D
+        {
+            Texture = textura
+        };
+    }
+
+    private void AjustarCamadas(Vector2 tamanhoEcra)
+    {
+        _tamanhoEcra = tamanhoEcra;
+
+        foreach (var camada in _camadas)
+        {
+            AjustarSprite(camada.Primeiro, tamanhoEcra);
+            AjustarSprite(camada.Segundo, tamanhoEcra);
+            camada.Deslocamento = Mathf.PosMod(camada.Deslocamento, tamanhoEcra.X);
+        }
+    }
+
+    private static void AjustarSprite(Sprite2D sprite, Vector2 tamanhoEcra)
+    {
+        var tamanhoTextura = sprite.Texture.GetSize();
+        // Escala independentemente a largura e a altura para preencher todo o ecrã.
+        sprite.Scale = new Vector2(
+            tamanhoEcra.X / tamanhoTextura.X,
+            tamanhoEcra.Y / tamanhoTextura.Y);
+    }
+}
