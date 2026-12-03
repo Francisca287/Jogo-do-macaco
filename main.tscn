@@ -1,46 +1,259 @@
 [gd_scene format=3 uid="uid://ckabn4bm65nt0"]
 
-[ext_resource type="Script" uid="uid://byqn0ocaulyr3" path="res://Main.cs" id="1_ig7tw"]
-[ext_resource type="Script" uid="uid://lyq2du5u7ehs" path="res://Player.cs" id="3_player"]
-[ext_resource type="Script" uid="uid://bcqjhvuexpf6v" path="res://Moeda.cs" id="4_moeda"]
-[ext_resource type="Texture2D" uid="uid://c57hwu54b6an6" path="res://assets/macaco.png" id="6_macaco"]
-[ext_resource type="Texture2D" uid="uid://bwcbnpl8uadf7" path="res://assets/banana.png" id="7_banana"]
+[ext_resource type="Script" uid="uid://byqn0ocaulyr3" path="res://Main.cs" id="1_main"]
+[ext_resource type="Script" uid="uid://wtxfkxuifft8" path="res://Macaco.cs" id="2_macaco"]
+[ext_resource type="Script" uid="uid://b4vl8g2i4a16g" path="res://Cacador.cs" id="3_cacador"]
+[ext_resource type="Script" uid="uid://b6m4e5h0qeqly" path="res://Banana.cs" id="4_banana"]
+[ext_resource type="Texture2D" uid="uid://cnpmdt6mkf3nm" path="res://assets/personagens/macaco_folha.png" id="5_tex_macaco"]
+[ext_resource type="Texture2D" uid="uid://bh5odkippd7kg" path="res://assets/personagens/cacador_folha.png" id="6_tex_cacador"]
+[ext_resource type="Texture2D" uid="uid://bjrbe8ssf5nmb" path="res://assets/mundo/banana.png" id="7_tex_banana"]
+[ext_resource type="Texture2D" uid="uid://bihnnk0aonhgn" path="res://assets/mundo/chao.png" id="8_tex_chao"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_player"]
-radius = 55.0
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_chao"]
+distance = -560.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_moeda"]
-radius = 38.0
+[sub_resource type="AtlasTexture" id="AtlasTexture_c6"]
+atlas = ExtResource("6_tex_cacador")
+region = Rect2(1320, 0, 220, 200)
 
-[node name="Main" type="Node2D" unique_id=955237852]
-script = ExtResource("1_ig7tw")
+[sub_resource type="AtlasTexture" id="AtlasTexture_c0"]
+atlas = ExtResource("6_tex_cacador")
+region = Rect2(0, 0, 220, 200)
 
-[node name="Player" type="Area2D" parent="." unique_id=920151779]
-position = Vector2(300, 200)
-script = ExtResource("3_player")
+[sub_resource type="AtlasTexture" id="AtlasTexture_c1"]
+atlas = ExtResource("6_tex_cacador")
+region = Rect2(220, 0, 220, 200)
 
-[node name="Icon" type="Sprite2D" parent="Player" unique_id=528628723]
-scale = Vector2(0.3, 0.3)
-texture = ExtResource("6_macaco")
+[sub_resource type="AtlasTexture" id="AtlasTexture_c2"]
+atlas = ExtResource("6_tex_cacador")
+region = Rect2(440, 0, 220, 200)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=432965709]
-shape = SubResource("CircleShape2D_player")
+[sub_resource type="AtlasTexture" id="AtlasTexture_c3"]
+atlas = ExtResource("6_tex_cacador")
+region = Rect2(660, 0, 220, 200)
 
-[node name="Moeda" type="Area2D" parent="." unique_id=1618455174]
-position = Vector2(600, 250)
-script = ExtResource("4_moeda")
+[sub_resource type="AtlasTexture" id="AtlasTexture_c4"]
+atlas = ExtResource("6_tex_cacador")
+region = Rect2(880, 0, 220, 200)
 
-[node name="Golden" type="Sprite2D" parent="Moeda" unique_id=2095043654]
-scale = Vector2(0.15, 0.15)
-texture = ExtResource("7_banana")
+[sub_resource type="AtlasTexture" id="AtlasTexture_c5"]
+atlas = ExtResource("6_tex_cacador")
+region = Rect2(1100, 0, 220, 200)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Moeda" unique_id=1258214842]
-shape = SubResource("CircleShape2D_moeda")
+[sub_resource type="SpriteFrames" id="SpriteFrames_cacador"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c6")
+}],
+"loop": 0,
+"name": &"apanhar",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c5")
+}],
+"loop": 1,
+"name": &"correr",
+"speed": 11.0
+}]
 
-[node name="PontosLabel" type="Label" parent="." unique_id=492886914]
-offset_left = 20.0
-offset_top = 20.0
-offset_right = 300.0
-offset_bottom = 65.0
-theme_override_font_sizes/font_size = 32
-text = "Pontos: 0"
+[sub_resource type="CircleShape2D" id="CircleShape2D_banana"]
+radius = 24.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_macaco"]
+radius = 20.0
+height = 84.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m10"]
+atlas = ExtResource("5_tex_macaco")
+region = Rect2(1280, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m9"]
+atlas = ExtResource("5_tex_macaco")
+region = Rect2(1152, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m2"]
+atlas = ExtResource("5_tex_macaco")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m3"]
+atlas = ExtResource("5_tex_macaco")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m4"]
+atlas = ExtResource("5_tex_macaco")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m5"]
+atlas = ExtResource("5_tex_macaco")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m6"]
+atlas = ExtResource("5_tex_macaco")
+region = Rect2(768, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m7"]
+atlas = ExtResource("5_tex_macaco")
+region = Rect2(896, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m0"]
+atlas = ExtResource("5_tex_macaco")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m1"]
+atlas = ExtResource("5_tex_macaco")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m8"]
+atlas = ExtResource("5_tex_macaco")
+region = Rect2(1024, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_macaco"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m10")
+}],
+"loop": 0,
+"name": &"apanhado",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m9")
+}],
+"loop": 0,
+"name": &"cair",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m7")
+}],
+"loop": 1,
+"name": &"correr",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m1")
+}],
+"loop": 1,
+"name": &"parado",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m8")
+}],
+"loop": 0,
+"name": &"saltar",
+"speed": 1.0
+}]
+
+[node name="Main" type="Node2D" unique_id=2035169827]
+script = ExtResource("1_main")
+
+[node name="Chao" type="StaticBody2D" parent="." unique_id=2086503508]
+
+[node name="Colisao" type="CollisionShape2D" parent="Chao" unique_id=1595726165]
+shape = SubResource("WorldBoundaryShape2D_chao")
+
+[node name="Relva" type="Sprite2D" parent="Chao" unique_id=1888732278]
+texture_repeat = 2
+position = Vector2(-512, 536)
+texture = ExtResource("8_tex_chao")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2304, 220)
+
+[node name="Cacador" type="Node2D" parent="." unique_id=60183421]
+position = Vector2(-80, 560)
+script = ExtResource("3_cacador")
+
+[node name="Animacao" type="AnimatedSprite2D" parent="Cacador" unique_id=1895966462]
+position = Vector2(0, -96)
+sprite_frames = SubResource("SpriteFrames_cacador")
+animation = &"correr"
+
+[node name="Nivel" type="Node2D" parent="." unique_id=1445036103]
+
+[node name="Banana1" type="Area2D" parent="Nivel" unique_id=982121641]
+position = Vector2(480, 520)
+script = ExtResource("4_banana")
+
+[node name="Imagem" type="Sprite2D" parent="Nivel/Banana1" unique_id=1094430948]
+texture = ExtResource("7_tex_banana")
+
+[node name="Colisao" type="CollisionShape2D" parent="Nivel/Banana1" unique_id=1832873971]
+shape = SubResource("CircleShape2D_banana")
+
+[node name="Banana2" type="Area2D" parent="Nivel" unique_id=5040545]
+position = Vector2(540, 520)
+script = ExtResource("4_banana")
+
+[node name="Imagem" type="Sprite2D" parent="Nivel/Banana2" unique_id=1583429131]
+texture = ExtResource("7_tex_banana")
+
+[node name="Colisao" type="CollisionShape2D" parent="Nivel/Banana2" unique_id=961735499]
+shape = SubResource("CircleShape2D_banana")
+
+[node name="Banana3" type="Area2D" parent="Nivel" unique_id=1437958496]
+position = Vector2(600, 520)
+script = ExtResource("4_banana")
+
+[node name="Imagem" type="Sprite2D" parent="Nivel/Banana3" unique_id=716426528]
+texture = ExtResource("7_tex_banana")
+
+[node name="Colisao" type="CollisionShape2D" parent="Nivel/Banana3" unique_id=1074295029]
+shape = SubResource("CircleShape2D_banana")
+
+[node name="Macaco" type="CharacterBody2D" parent="." unique_id=1749677492]
+position = Vector2(320, 518)
+script = ExtResource("2_macaco")
+
+[node name="Colisao" type="CollisionShape2D" parent="Macaco" unique_id=295439290]
+shape = SubResource("CapsuleShape2D_macaco")
+
+[node name="Animacao" type="AnimatedSprite2D" parent="Macaco" unique_id=170014161]
+position = Vector2(-4, -18)
+sprite_frames = SubResource("SpriteFrames_macaco")
+animation = &"parado"
+
+[node name="Camara" type="Camera2D" parent="." unique_id=606010936]
+position = Vector2(576, 324)
